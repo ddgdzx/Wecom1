@@ -1,0 +1,23 @@
+name: WecomClone
+options:
+  bundleIdPrefix: com.ddgdzx
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  WecomClone:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: 企业微信
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSPhotoLibraryUsageDescription: 用于选择头像图片
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ddgdzx.WecomClone
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.9"
