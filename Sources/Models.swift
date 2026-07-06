@@ -9,14 +9,35 @@ final class UserProfile: ObservableObject {
     @Published var avatarData: Data? {
         didSet { UserDefaults.standard.set(avatarData, forKey: "profile.avatar") }
     }
+    @Published var gender: String {
+        didSet { UserDefaults.standard.set(gender, forKey: "profile.gender") }
+    }
+    @Published var phone: String {
+        didSet { UserDefaults.standard.set(phone, forKey: "profile.phone") }
+    }
+    @Published var email: String {
+        didSet { UserDefaults.standard.set(email, forKey: "profile.email") }
+    }
+    @Published var className: String {
+        didSet { UserDefaults.standard.set(className, forKey: "profile.className") }
+    }
+    @Published var classInfo: String {
+        didSet { UserDefaults.standard.set(classInfo, forKey: "profile.classInfo") }
+    }
 
     var avatarImage: UIImage? {
         avatarData.flatMap(UIImage.init(data:))
     }
 
     init() {
-        name = UserDefaults.standard.string(forKey: "profile.name") ?? "但柘汐"
-        avatarData = UserDefaults.standard.data(forKey: "profile.avatar")
+        let d = UserDefaults.standard
+        name = d.string(forKey: "profile.name") ?? "但柘汐"
+        avatarData = d.data(forKey: "profile.avatar")
+        gender = d.string(forKey: "profile.gender") ?? "男"
+        phone = d.string(forKey: "profile.phone") ?? "15201413755"
+        email = d.string(forKey: "profile.email") ?? "lijiarui929@163.com"
+        className = d.string(forKey: "profile.className") ?? "23级北初中3班"
+        classInfo = d.string(forKey: "profile.classInfo") ?? "教学组织-学生/北校区初三"
     }
 }
 

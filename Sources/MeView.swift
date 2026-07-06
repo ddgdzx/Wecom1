@@ -9,18 +9,26 @@ struct MeView: View {
     private let pageBackground = Color(red: 0.92, green: 0.94, blue: 0.96)
 
     var body: some View {
-        VStack(spacing: 0) {
-            topBar
-            ScrollView {
-                VStack(spacing: 18) {
-                    profileCard
-                    featureGrid
+        NavigationStack {
+            VStack(spacing: 0) {
+                topBar
+                ScrollView {
+                    VStack(spacing: 18) {
+                        NavigationLink {
+                            PersonalInfoView()
+                        } label: {
+                            profileCard
+                        }
+                        .buttonStyle(.plain)
+                        featureGrid
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.top, 12)
                 }
-                .padding(.horizontal, 16)
-                .padding(.top, 12)
             }
+            .background(pageBackground)
+            .toolbar(.hidden, for: .navigationBar)
         }
-        .background(pageBackground)
     }
 
     // MARK: 顶部：下箭头 + 居中「我」
@@ -65,15 +73,8 @@ struct MeView: View {
 
                 Spacer()
 
-                // 头像占位：之后换成图片（Image("...")）即可
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .fill(Color(white: 0.9))
-                    .frame(width: 88, height: 88)
-                    .overlay {
-                        Image(systemName: "photo")
-                            .font(.system(size: 26))
-                            .foregroundStyle(.gray.opacity(0.6))
-                    }
+                // 与「设置」里的头像共用（未设置时显示渐变+首字占位）
+                AvatarView(size: 88)
             }
             .padding(.top, 24)
 

@@ -112,4 +112,79 @@ final class DrawerUITests: XCTestCase {
         while signature.exists && Date() < deadline { usleep(200_000) }
         XCTAssertFalse(signature.exists, "点下箭头后「我」页面没有关闭")
     }
+
+    /// 「我」页名片模块 → 「个人信息」页 → 返回箭头回到「我」
+    func testMeCardOpensPersonalInfoPage() {
+        let app = XCUIApplication()
+        app.launch()
+
+        let hamburger = app.buttons["openDrawerButton"]
+        XCTAssertTrue(hamburger.waitForExistence(timeout: 5), "找不到左上角按钮")
+        hamburger.tap()
+        XCTAssertTrue(waitDrawer(open: true, hamburger: hamburger), "抽屉没有展开")
+
+        app.staticTexts["但柘汐"].tap()
+        let signature = app.staticTexts["填写工作签名"]
+        XCTAssertTrue(signature.waitForExistence(timeout: 3), "「我」页面没有出现")
+
+        // 点名片模块进入「个人信息」
+        signature.tap()
+        let phoneRow = app.staticTexts["15201413755"]
+        XCTAssertTrue(phoneRow.waitForExistence(timeout: 3), "点名片后「个人信息」页没有出现")
+        XCTAssertTrue(app.staticTexts["对外信息显示"].exists, "缺少「对外信息显示」行")
+        XCTAssertTrue(app.staticTexts["23级北初中3班"].exists, "缺少班级行")
+
+        // 验证页面可滚动到底部的班级行
+        app.swipeUp()
+        XCTAssertTrue(app.staticTexts["行业标签"].waitForExistence(timeout: 3), "滑动后看不到「行业标签」")
+
+        // 返回
+        let back = app.buttons["personalInfoBackButton"]
+        XCTAssertTrue(back.waitForExistence(timeout: 3), "找不到返回按钮")
+        back.tap()
+        XCTAssertTrue(app.staticTexts["收藏"].waitForExistence(timeout: 3), "返回后没有回到「我」页面")
+    }
+
+    /// 「设置」里修改性别/手机 → 保存 → 「个人信息」页显示新值
+    func testEditProfileFieldsReflectInPersonalInfo() {
+        let app = XCUIApplication()
+        app.launch()
+
+        let hamburger = app.buttons["openDrawerButton"]
+        XCTAssertTrue(hamburger.waitForExistence(timeout: 5), "找不到左上角按钮")
+        hamburger.tap()
+        XCTAssertTrue(waitDrawer(open: true, hamburger: hamburger), "抽屉没有展开")
+
+        // 打开设置（编辑资料）
+        app.staticTexts["设置"].tap()
+        XCTAssertTrue(app.navigationBars["编辑资料"].waitForExistence(timeout: 3), "编辑弹窗没有出现")
+
+        // 改性别为「女」
+        let female = app.buttons["女"]
+        XCTAssertTrue(female.waitForExistence(timeout: 3), "找不到性别选择器")
+        female.tap()
+
+        // 改手机号
+        let phoneField = app.textFields["手机"]
+        XCTAssertTrue(phoneField.waitForExistence(timeout: 3), "找不到手机输入框")
+        phoneField.tap()
+        phoneField.press(forDuration: 1.2)
+        if app.menuItems["全选"].waitForExistence(timeout: 2) {
+            app.menuItems["全选"].tap()
+        } else if app.menuItems["Select All"].waitForExistence(timeout: 2) {
+            app.menuItems["Select All"].tap()
+        }
+        phoneField.typeText("13800001111")
+
+        app.buttons["保存"].tap()
+
+        // 进「个人信息」核对
+        app.staticTexts["但柘汐"].tap()
+        let signature = app.staticTexts["填写工作签名"]
+        XCTAssertTrue(signature.waitForExistence(timeout: 3), "「我」页面没有出现")
+        signature.tap()
+
+        XCTAssertTrue(app.staticTexts["女"].waitForExistence(timeout: 3), "「个人信息」里性别没有更新为女")
+        XCTAssertTrue(app.staticTexts["13800001111"].exists, "「个人信息」里手机号没有更新")
+    }
 }

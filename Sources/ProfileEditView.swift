@@ -6,6 +6,11 @@ struct ProfileEditView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var name: String = ""
+    @State private var gender: String = "男"
+    @State private var phone: String = ""
+    @State private var email: String = ""
+    @State private var className: String = ""
+    @State private var classInfo: String = ""
     @State private var pickedItem: PhotosPickerItem?
 
     var body: some View {
@@ -37,6 +42,28 @@ struct ProfileEditView: View {
                 Section("名字") {
                     TextField("请输入名字", text: $name)
                 }
+
+                Section("性别") {
+                    Picker("性别", selection: $gender) {
+                        Text("男").tag("男")
+                        Text("女").tag("女")
+                    }
+                    .pickerStyle(.segmented)
+                }
+
+                Section("联系方式") {
+                    TextField("手机", text: $phone)
+                        .keyboardType(.numberPad)
+                    TextField("邮箱", text: $email)
+                        .keyboardType(.emailAddress)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                }
+
+                Section("标签") {
+                    TextField("班级", text: $className)
+                    TextField("描述", text: $classInfo)
+                }
             }
             .navigationTitle("编辑资料")
             .navigationBarTitleDisplayMode(.inline)
@@ -50,12 +77,24 @@ struct ProfileEditView: View {
                         if !trimmed.isEmpty {
                             profile.name = trimmed
                         }
+                        profile.gender = gender
+                        profile.phone = phone.trimmingCharacters(in: .whitespaces)
+                        profile.email = email.trimmingCharacters(in: .whitespaces)
+                        profile.className = className.trimmingCharacters(in: .whitespaces)
+                        profile.classInfo = classInfo.trimmingCharacters(in: .whitespaces)
                         dismiss()
                     }
                     .fontWeight(.semibold)
                 }
             }
-            .onAppear { name = profile.name }
+            .onAppear {
+                name = profile.name
+                gender = profile.gender
+                phone = profile.phone
+                email = profile.email
+                className = profile.className
+                classInfo = profile.classInfo
+            }
             .onChange(of: pickedItem) { _, item in
                 guard let item else { return }
                 Task {

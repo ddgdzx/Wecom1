@@ -13,8 +13,10 @@
 		3591393D4DD55A3425DE74C7 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48A4BE7ED42D7FB27DF68ECF /* ContentView.swift */; };
 		507EC317BB6A94139C578E23 /* DrawerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F00B7D46EB50A12B7CBBFEF /* DrawerUITests.swift */; };
 		592B7D21B6ED2B96FC7B3246 /* ProfileEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 057F0D7F17489C47359018E7 /* ProfileEditView.swift */; };
+		ABAFC0FA6C5C3BDD36ED26D1 /* ScreenshotHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 675D48EE9B13EE61AD8E4F3A /* ScreenshotHelper.swift */; };
 		AE686171F6AEA83F177741D4 /* MeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9F4EB4A07DA78A45C0788B5 /* MeView.swift */; };
 		CADF339B894ED33751ECA139 /* WecomCloneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D87A9A9352BD0529E6BE0325 /* WecomCloneApp.swift */; };
+		FE472092494B5CC8DEE02D50 /* PersonalInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0977553BA6B18C308D51167D /* PersonalInfoView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -30,10 +32,12 @@
 /* Begin PBXFileReference section */
 		04B0869B31059D09A278941F /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		057F0D7F17489C47359018E7 /* ProfileEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileEditView.swift; sourceTree = "<group>"; };
+		0977553BA6B18C308D51167D /* PersonalInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalInfoView.swift; sourceTree = "<group>"; };
 		0F00B7D46EB50A12B7CBBFEF /* DrawerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawerUITests.swift; sourceTree = "<group>"; };
 		159534C6A5A40F64DD853117 /* SideDrawerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideDrawerView.swift; sourceTree = "<group>"; };
 		1AC36B81E758478868A20193 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		48A4BE7ED42D7FB27DF68ECF /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		675D48EE9B13EE61AD8E4F3A /* ScreenshotHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotHelper.swift; sourceTree = "<group>"; };
 		99A7C011AC4EC2FBD930DCC0 /* WecomClone.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = WecomClone.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9A66D1BC5A9D34A123AB46E4 /* WecomCloneUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = WecomCloneUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C9F4EB4A07DA78A45C0788B5 /* MeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeView.swift; sourceTree = "<group>"; };
@@ -55,6 +59,7 @@
 			isa = PBXGroup;
 			children = (
 				0F00B7D46EB50A12B7CBBFEF /* DrawerUITests.swift */,
+				675D48EE9B13EE61AD8E4F3A /* ScreenshotHelper.swift */,
 			);
 			path = UITests;
 			sourceTree = "<group>";
@@ -67,6 +72,7 @@
 				E5FB69E803F706E709A197CB /* MessagesView.swift */,
 				C9F4EB4A07DA78A45C0788B5 /* MeView.swift */,
 				04B0869B31059D09A278941F /* Models.swift */,
+				0977553BA6B18C308D51167D /* PersonalInfoView.swift */,
 				057F0D7F17489C47359018E7 /* ProfileEditView.swift */,
 				159534C6A5A40F64DD853117 /* SideDrawerView.swift */,
 				D87A9A9352BD0529E6BE0325 /* WecomCloneApp.swift */,
@@ -161,6 +167,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				507EC317BB6A94139C578E23 /* DrawerUITests.swift in Sources */,
+				ABAFC0FA6C5C3BDD36ED26D1 /* ScreenshotHelper.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -172,6 +179,7 @@
 				AE686171F6AEA83F177741D4 /* MeView.swift in Sources */,
 				289E170FD772FA006D21B86C /* MessagesView.swift in Sources */,
 				22D15158145E41EE64A30CE2 /* Models.swift in Sources */,
+				FE472092494B5CC8DEE02D50 /* PersonalInfoView.swift in Sources */,
 				592B7D21B6ED2B96FC7B3246 /* ProfileEditView.swift in Sources */,
 				0743B0E32199ECF2AAEEE9E6 /* SideDrawerView.swift in Sources */,
 				CADF339B894ED33751ECA139 /* WecomCloneApp.swift in Sources */,
