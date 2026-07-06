@@ -11,17 +11,30 @@
 		22D15158145E41EE64A30CE2 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04B0869B31059D09A278941F /* Models.swift */; };
 		289E170FD772FA006D21B86C /* MessagesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5FB69E803F706E709A197CB /* MessagesView.swift */; };
 		3591393D4DD55A3425DE74C7 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48A4BE7ED42D7FB27DF68ECF /* ContentView.swift */; };
+		507EC317BB6A94139C578E23 /* DrawerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F00B7D46EB50A12B7CBBFEF /* DrawerUITests.swift */; };
 		592B7D21B6ED2B96FC7B3246 /* ProfileEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 057F0D7F17489C47359018E7 /* ProfileEditView.swift */; };
 		CADF339B894ED33751ECA139 /* WecomCloneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D87A9A9352BD0529E6BE0325 /* WecomCloneApp.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		9518E538E93F76FFAEFE20BC /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C3F4380B8EB5FF894E578022 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E3006C11BC20799F742ACB72;
+			remoteInfo = WecomClone;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
 		04B0869B31059D09A278941F /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		057F0D7F17489C47359018E7 /* ProfileEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileEditView.swift; sourceTree = "<group>"; };
+		0F00B7D46EB50A12B7CBBFEF /* DrawerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawerUITests.swift; sourceTree = "<group>"; };
 		159534C6A5A40F64DD853117 /* SideDrawerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideDrawerView.swift; sourceTree = "<group>"; };
 		1AC36B81E758478868A20193 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		48A4BE7ED42D7FB27DF68ECF /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		99A7C011AC4EC2FBD930DCC0 /* WecomClone.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = WecomClone.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9A66D1BC5A9D34A123AB46E4 /* WecomCloneUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = WecomCloneUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		D87A9A9352BD0529E6BE0325 /* WecomCloneApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WecomCloneApp.swift; sourceTree = "<group>"; };
 		E5FB69E803F706E709A197CB /* MessagesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagesView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -31,8 +44,17 @@
 			isa = PBXGroup;
 			children = (
 				BCE024E4101ABE98635E184A /* Sources */,
+				91FFFCB69C4F6099BE85BAF5 /* UITests */,
 				F44E0F4462F7A4A812E350D8 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		91FFFCB69C4F6099BE85BAF5 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				0F00B7D46EB50A12B7CBBFEF /* DrawerUITests.swift */,
+			);
+			path = UITests;
 			sourceTree = "<group>";
 		};
 		BCE024E4101ABE98635E184A /* Sources */ = {
@@ -53,6 +75,7 @@
 			isa = PBXGroup;
 			children = (
 				99A7C011AC4EC2FBD930DCC0 /* WecomClone.app */,
+				9A66D1BC5A9D34A123AB46E4 /* WecomCloneUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -77,6 +100,24 @@
 			productReference = 99A7C011AC4EC2FBD930DCC0 /* WecomClone.app */;
 			productType = "com.apple.product-type.application";
 		};
+		F8EE33DF892BE3CEA3EDA7DD /* WecomCloneUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 92FC88F270B9BD2DA1E3DE3B /* Build configuration list for PBXNativeTarget "WecomCloneUITests" */;
+			buildPhases = (
+				AAEE395D0120590FBEDDDD1D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DCFCF66F1F06AF9C0556D7C6 /* PBXTargetDependency */,
+			);
+			name = WecomCloneUITests;
+			packageProductDependencies = (
+			);
+			productName = WecomCloneUITests;
+			productReference = 9A66D1BC5A9D34A123AB46E4 /* WecomCloneUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -86,6 +127,9 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					F8EE33DF892BE3CEA3EDA7DD = {
+						TestTargetID = E3006C11BC20799F742ACB72;
+					};
 				};
 			};
 			buildConfigurationList = F8DC0C2DFF8F32B1281037C8 /* Build configuration list for PBXProject "WecomClone" */;
@@ -103,11 +147,20 @@
 			projectRoot = "";
 			targets = (
 				E3006C11BC20799F742ACB72 /* WecomClone */,
+				F8EE33DF892BE3CEA3EDA7DD /* WecomCloneUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXSourcesBuildPhase section */
+		AAEE395D0120590FBEDDDD1D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				507EC317BB6A94139C578E23 /* DrawerUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C54D48E8009CD80AC7876E3E /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -122,6 +175,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		DCFCF66F1F06AF9C0556D7C6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E3006C11BC20799F742ACB72 /* WecomClone */;
+			targetProxy = 9518E538E93F76FFAEFE20BC /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		067E5532BB1051622131F5C5 /* Debug */ = {
@@ -138,6 +199,24 @@
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.9;
 				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		4F8328143352D73B315D8199 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ddgdzx.WecomCloneUITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = WecomClone;
 			};
 			name = Debug;
 		};
@@ -277,6 +356,24 @@
 			};
 			name = Release;
 		};
+		D711714497BFCBC903B1E367 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ddgdzx.WecomCloneUITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = WecomClone;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -285,6 +382,15 @@
 			buildConfigurations = (
 				067E5532BB1051622131F5C5 /* Debug */,
 				A3A25B380C9AE40F4E8E5387 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		92FC88F270B9BD2DA1E3DE3B /* Build configuration list for PBXNativeTarget "WecomCloneUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4F8328143352D73B315D8199 /* Debug */,
+				D711714497BFCBC903B1E367 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

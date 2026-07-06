@@ -21,3 +21,25 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.ddgdzx.WecomClone
         TARGETED_DEVICE_FAMILY: "1"
         SWIFT_VERSION: "5.9"
+  WecomCloneUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: WecomClone
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ddgdzx.WecomCloneUITests
+        SWIFT_VERSION: "5.9"
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  WecomClone:
+    build:
+      targets:
+        WecomClone: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - WecomCloneUITests

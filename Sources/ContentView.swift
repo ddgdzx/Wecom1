@@ -15,11 +15,12 @@ struct ContentView: View {
     @State private var drawerOpen = ProcessInfo.processInfo.arguments.contains("-openDrawer")
 
     var body: some View {
-        // 在 body 顶层直接读取状态：GeometryReader 的闭包是延迟执行的，
-        // 只在闭包里读 drawerOpen 不会让 SwiftUI 登记依赖，状态变了视图不刷新
+        // 注意：GeometryReader 的内容闭包只在几何尺寸变化时重新执行，
+        // 状态变化不会让它重跑。所以所有依赖 drawerOpen 的布局修饰符
+        // 都必须放在子视图（MainPanel）的 body 里读取，不能写在闭包里
         let isOpen = drawerOpen
 
-        GeometryReader { geo in
+        return GeometryReader { geo in
             let drawerWidth = geo.size.width * 0.82
             let topInset = UIApplication.safeInsets.top
             let bottomInset = UIApplication.safeInsets.bottom
@@ -30,23 +31,11 @@ struct ContentView: View {
                                bottomInset: bottomInset)
                     .frame(width: drawerWidth, height: geo.size.height)
 
-                MessagesView(drawerOpen: $drawerOpen,
-                             topInset: topInset,
-                             bottomInset: bottomInset)
-                    .frame(width: geo.size.width, height: geo.size.height)
-                    .clipShape(RoundedRectangle(cornerRadius: isOpen ? 36 : 0,
-                                                style: .continuous))
-                    .offset(x: isOpen ? drawerWidth : 0)
-                    .allowsHitTesting(!isOpen)
-                    .overlay(alignment: .leading) {
-                        if isOpen {
-                            // 展开时点主页面任意处收回抽屉
-                            Color.white.opacity(0.001)
-                                .frame(width: geo.size.width)
-                                .offset(x: drawerWidth)
-                                .onTapGesture { toggle(false) }
-                        }
-                    }
+                MainPanel(drawerOpen: $drawerOpen,
+                          drawerWidth: drawerWidth,
+                          size: geo.size,
+                          topInset: topInset,
+                          bottomInset: bottomInset)
             }
             .background(Color(red: 0.06, green: 0.14, blue: 0.33))
             .gesture(
@@ -64,6 +53,42 @@ struct ContentView: View {
         withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
             drawerOpen = open
         }
+    }
+}
+
+// 主页面面板：所有依赖 drawerOpen 的修饰符都在这个子视图的 body 里读取，
+// 确保状态变化时子视图自身被重新求值（GeometryReader 的内容闭包不会因状态变化重跑）
+private struct MainPanel: View {
+    @Binding var drawerOpen: Bool
+    let drawerWidth: CGFloat
+    let size: CGSize
+    let topInset: CGFloat
+    let bottomInset: CGFloat
+
+    var body: some View {
+        let isOpen = drawerOpen
+
+        return MessagesView(drawerOpen: $drawerOpen,
+                            topInset: topInset,
+                            bottomInset: bottomInset)
+            .frame(width: size.width, height: size.height)
+            .clipShape(RoundedRectangle(cornerRadius: isOpen ? 36 : 0,
+                                        style: .continuous))
+            .offset(x: isOpen ? drawerWidth : 0)
+            .allowsHitTesting(!isOpen)
+            .overlay(alignment: .leading) {
+                if isOpen {
+                    // 展开时点主页面任意处收回抽屉
+                    Color.white.opacity(0.001)
+                        .frame(width: size.width)
+                        .offset(x: drawerWidth)
+                        .onTapGesture {
+                            withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
+                                drawerOpen = false
+                            }
+                        }
+                }
+            }
     }
 }
 

@@ -42,6 +42,7 @@ struct MessagesView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("openDrawerButton")
                 .padding(.leading, 20)
 
                 Spacer()
