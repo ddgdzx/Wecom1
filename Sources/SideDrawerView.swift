@@ -7,6 +7,7 @@ struct SideDrawerView: View {
 
     @EnvironmentObject private var profile: UserProfile
     @State private var showingEditor = false
+    @State private var showingMe = false
 
     private let line = Color.white.opacity(0.15)
 
@@ -41,10 +42,15 @@ struct SideDrawerView: View {
                 .padding(.top, 16)
                 .padding(.bottom, 10)
 
-            row(icon: "gearshape", title: "设置")
-                .padding(.horizontal, 22)
-                .padding(.top, 10)
-                .padding(.bottom, bottomInset + 16)
+            Button {
+                showingEditor = true
+            } label: {
+                row(icon: "gearshape", title: "设置")
+                    .padding(.horizontal, 22)
+                    .padding(.top, 10)
+                    .padding(.bottom, bottomInset + 16)
+            }
+            .buttonStyle(.plain)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .background(
@@ -55,13 +61,16 @@ struct SideDrawerView: View {
         .sheet(isPresented: $showingEditor) {
             ProfileEditView()
         }
+        .fullScreenCover(isPresented: $showingMe) {
+            MeView()
+        }
     }
 
-    // MARK: 顶部个人资料（点击可编辑）
+    // MARK: 顶部个人资料（点击进入「我」页面；编辑入口在底部「设置」）
 
     private var profileHeader: some View {
         Button {
-            showingEditor = true
+            showingMe = true
         } label: {
             HStack(spacing: 16) {
                 AvatarView(size: 64)
@@ -87,6 +96,7 @@ struct SideDrawerView: View {
                 }
                 Spacer()
             }
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }

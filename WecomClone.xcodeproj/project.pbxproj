@@ -13,6 +13,7 @@
 		3591393D4DD55A3425DE74C7 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48A4BE7ED42D7FB27DF68ECF /* ContentView.swift */; };
 		507EC317BB6A94139C578E23 /* DrawerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F00B7D46EB50A12B7CBBFEF /* DrawerUITests.swift */; };
 		592B7D21B6ED2B96FC7B3246 /* ProfileEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 057F0D7F17489C47359018E7 /* ProfileEditView.swift */; };
+		AE686171F6AEA83F177741D4 /* MeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9F4EB4A07DA78A45C0788B5 /* MeView.swift */; };
 		CADF339B894ED33751ECA139 /* WecomCloneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D87A9A9352BD0529E6BE0325 /* WecomCloneApp.swift */; };
 /* End PBXBuildFile section */
 
@@ -35,6 +36,7 @@
 		48A4BE7ED42D7FB27DF68ECF /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		99A7C011AC4EC2FBD930DCC0 /* WecomClone.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = WecomClone.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9A66D1BC5A9D34A123AB46E4 /* WecomCloneUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = WecomCloneUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C9F4EB4A07DA78A45C0788B5 /* MeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeView.swift; sourceTree = "<group>"; };
 		D87A9A9352BD0529E6BE0325 /* WecomCloneApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WecomCloneApp.swift; sourceTree = "<group>"; };
 		E5FB69E803F706E709A197CB /* MessagesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagesView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -63,6 +65,7 @@
 				48A4BE7ED42D7FB27DF68ECF /* ContentView.swift */,
 				1AC36B81E758478868A20193 /* Info.plist */,
 				E5FB69E803F706E709A197CB /* MessagesView.swift */,
+				C9F4EB4A07DA78A45C0788B5 /* MeView.swift */,
 				04B0869B31059D09A278941F /* Models.swift */,
 				057F0D7F17489C47359018E7 /* ProfileEditView.swift */,
 				159534C6A5A40F64DD853117 /* SideDrawerView.swift */,
@@ -166,6 +169,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				3591393D4DD55A3425DE74C7 /* ContentView.swift in Sources */,
+				AE686171F6AEA83F177741D4 /* MeView.swift in Sources */,
 				289E170FD772FA006D21B86C /* MessagesView.swift in Sources */,
 				22D15158145E41EE64A30CE2 /* Models.swift in Sources */,
 				592B7D21B6ED2B96FC7B3246 /* ProfileEditView.swift in Sources */,
