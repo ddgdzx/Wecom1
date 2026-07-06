@@ -61,8 +61,10 @@ final class DrawerUITests: XCTestCase {
 
         let hamburger = app.buttons["openDrawerButton"]
         XCTAssertTrue(hamburger.waitForExistence(timeout: 5), "找不到左上角按钮")
+        XCTAssertTrue(waitDrawer(open: false, hamburger: hamburger), "初始状态抽屉应是收起的")
+        usleep(500_000)
         hamburger.tap()
-        XCTAssertTrue(waitDrawer(open: true, hamburger: hamburger), "抽屉没有展开")
+        XCTAssertTrue(waitDrawer(open: true, hamburger: hamburger, timeout: 5), "抽屉没有展开")
 
         let sheetTitle = app.navigationBars["编辑资料"]
 
@@ -127,11 +129,11 @@ final class DrawerUITests: XCTestCase {
         let signature = app.staticTexts["填写工作签名"]
         XCTAssertTrue(signature.waitForExistence(timeout: 3), "「我」页面没有出现")
 
-        // 点名片模块进入「个人信息」
+        // 点名片模块进入「个人信息」（手机号可被编辑测试修改，用固定行标题做标志）
         signature.tap()
-        let phoneRow = app.staticTexts["15201413755"]
-        XCTAssertTrue(phoneRow.waitForExistence(timeout: 3), "点名片后「个人信息」页没有出现")
-        XCTAssertTrue(app.staticTexts["对外信息显示"].exists, "缺少「对外信息显示」行")
+        let externalRow = app.staticTexts["对外信息显示"]
+        XCTAssertTrue(externalRow.waitForExistence(timeout: 3), "点名片后「个人信息」页没有出现")
+        XCTAssertTrue(app.staticTexts["手机"].exists, "缺少「手机」行")
         XCTAssertTrue(app.staticTexts["23级北初中3班"].exists, "缺少班级行")
 
         // 验证页面可滚动到底部的班级行
@@ -164,7 +166,8 @@ final class DrawerUITests: XCTestCase {
         XCTAssertTrue(female.waitForExistence(timeout: 3), "找不到性别选择器")
         female.tap()
 
-        // 改手机号
+        // 改手机号（表单较长，字段可能在屏幕外，先滑动）
+        app.swipeUp()
         let phoneField = app.textFields["手机"]
         XCTAssertTrue(phoneField.waitForExistence(timeout: 3), "找不到手机输入框")
         phoneField.tap()
@@ -186,5 +189,46 @@ final class DrawerUITests: XCTestCase {
 
         XCTAssertTrue(app.staticTexts["女"].waitForExistence(timeout: 3), "「个人信息」里性别没有更新为女")
         XCTAssertTrue(app.staticTexts["13800001111"].exists, "「个人信息」里手机号没有更新")
+    }
+
+    /// 消息列表「爱云校-学生请假管理」→ 请假页 → 详情 → 返回 → 返回消息主界面
+    func testLeaveManagementFlow() {
+        let app = XCUIApplication()
+        app.launch()
+
+        let leaveRow = app.staticTexts["爱云校-学生请假管理"]
+        XCTAssertTrue(leaveRow.waitForExistence(timeout: 5), "消息列表里找不到请假管理入口")
+        leaveRow.tap()
+
+        // 请假页出现（底部 tab 为标志）
+        XCTAssertTrue(app.staticTexts["请假审批"].waitForExistence(timeout: 3), "请假管理页没有打开")
+
+        // 点最后一张卡片的「详情」进详情页
+        let detail = app.staticTexts["详情"].firstMatch
+        XCTAssertTrue(detail.waitForExistence(timeout: 3), "找不到「详情」按钮")
+        detail.tap()
+        XCTAssertTrue(app.staticTexts["请假记录"].firstMatch.waitForExistence(timeout: 3), "详情页没有打开")
+        // 等全屏弹出动画结束再点返回
+        usleep(800_000)
+
+        // 返回请假页
+        let detailBack = app.buttons["leaveDetailBackButton"]
+        XCTAssertTrue(detailBack.waitForExistence(timeout: 3), "找不到详情页返回按钮")
+        detailBack.tap()
+        XCTAssertTrue(app.staticTexts["请假审批"].waitForExistence(timeout: 3), "没有回到请假管理页")
+
+        // 底部「请假记录」标签也应打开记录页
+        usleep(800_000)
+        app.buttons["请假记录"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["已批准"].firstMatch.waitForExistence(timeout: 3), "点底部「请假记录」没有打开记录页")
+        usleep(800_000)
+        app.buttons["leaveDetailBackButton"].tap()
+        XCTAssertTrue(app.staticTexts["请假审批"].waitForExistence(timeout: 3), "从记录页没有返回请假页")
+
+        // 返回消息主界面
+        let back = app.buttons["leaveBackButton"]
+        XCTAssertTrue(back.waitForExistence(timeout: 3), "找不到请假页返回按钮")
+        back.tap()
+        XCTAssertTrue(app.buttons["openDrawerButton"].waitForExistence(timeout: 3), "没有回到消息主界面")
     }
 }

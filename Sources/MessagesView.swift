@@ -5,6 +5,9 @@ struct MessagesView: View {
     let topInset: CGFloat
     let bottomInset: CGFloat
 
+    @EnvironmentObject private var profile: UserProfile
+    @State private var showingLeave = false
+
     private let headerColor = Color(red: 0.85, green: 0.89, blue: 0.97)
 
     var body: some View {
@@ -118,6 +121,11 @@ struct MessagesView: View {
     private var chatList: some View {
         ScrollView {
             LazyVStack(spacing: 0) {
+                leaveRow
+                Divider()
+                    .padding(.leading, 88)
+                    .opacity(0.5)
+
                 ForEach(Chat.samples) { chat in
                     ChatRow(chat: chat)
                     Divider()
@@ -127,6 +135,43 @@ struct MessagesView: View {
             }
         }
         .background(Color.white)
+        .fullScreenCover(isPresented: $showingLeave) {
+            LeaveManagementView()
+        }
+    }
+
+    // MARK: 爱云校-学生请假管理 入口
+
+    private var leaveRow: some View {
+        Button {
+            showingLeave = true
+        } label: {
+            HStack(spacing: 14) {
+                LeaveClockAvatar()
+                    .frame(width: 54, height: 54)
+
+                VStack(alignment: .leading, spacing: 5) {
+                    HStack(alignment: .firstTextBaseline) {
+                        Text("爱云校-学生请假管理")
+                            .font(.system(size: 19, weight: .semibold))
+                            .foregroundStyle(.black)
+                            .lineLimit(1)
+                        Spacer()
+                        Text("19:28")
+                            .font(.system(size: 13))
+                            .foregroundStyle(.gray)
+                    }
+                    Text("\(profile.name)同学请假申请已通过,点击详情可…")
+                        .font(.system(size: 15))
+                        .foregroundStyle(.gray)
+                        .lineLimit(1)
+                }
+            }
+            .padding(.horizontal, 18)
+            .padding(.vertical, 13)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: 底部 Tab 栏
@@ -170,7 +215,7 @@ struct ChatRow: View {
 
     var body: some View {
         HStack(spacing: 14) {
-            GridAvatarView(palette: chat.palette)
+            GridAvatarView(tiles: chat.tiles)
                 .frame(width: 54, height: 54)
                 .overlay(alignment: .topTrailing) {
                     if chat.unread > 0 {
@@ -201,23 +246,39 @@ struct ChatRow: View {
     }
 }
 
-// MARK: - 九宫格群头像
+// MARK: - 九宫格群头像（真实头像图片 + 纯色补位）
 
 struct GridAvatarView: View {
-    let palette: [Color]
+    let tiles: [AvatarTile]
 
     var body: some View {
         let cols = Array(repeating: GridItem(.flexible(), spacing: 2), count: 3)
         LazyVGrid(columns: cols, spacing: 2) {
             ForEach(0..<9, id: \.self) { i in
-                Rectangle()
-                    .fill(palette[i % palette.count].gradient)
+                tileView(tiles[i % tiles.count])
                     .aspectRatio(1, contentMode: .fit)
+                    .clipped()
             }
         }
         .padding(3)
         .background(Color(white: 0.92))
         .clipShape(RoundedRectangle(cornerRadius: 8))
+    }
+
+    @ViewBuilder
+    private func tileView(_ tile: AvatarTile) -> some View {
+        switch tile {
+        case .image(let name):
+            Color.clear
+                .overlay {
+                    Image(name)
+                        .resizable()
+                        .scaledToFill()
+                }
+        case .color(let color):
+            Rectangle()
+                .fill(color.gradient)
+        }
     }
 }
 
